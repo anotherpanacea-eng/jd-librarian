@@ -445,10 +445,13 @@ def in_markdown_destination(text, at):
     i = start + 2
     while i < at and text[i] in " \t":
         i += 1
-    if i < at and text[i] == "\n":
+    # One line ending of any kind: relink keeps CRLF and CR as they are.
+    if text.startswith("\r\n", i, at):
+        i += 2
+    elif i < at and text[i] in "\r\n":
         i += 1
-        while i < at and text[i] in " \t":
-            i += 1
+    while i < at and text[i] in " \t":
+        i += 1
     if i < at and text[i] == "<":
         return False
     depth = 0

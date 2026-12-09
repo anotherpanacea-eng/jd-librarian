@@ -360,6 +360,22 @@ class Relink(unittest.TestCase):
             with open(path, "rb") as fh:
                 self.assertEqual(fh.read(), b"see 71 Finance/71.18 SHA/a.txt" + eol + b"end" + eol)
 
+    def test_link_destination_after_any_line_ending_is_encoded(self):
+        docs = []
+        for i, eol in enumerate((b"\n", b"\r\n", b"\r")):
+            for j, indent in enumerate((b"", b" \t")):
+                doc = os.path.join(self.tmp.name, f"d{i}{j}.md")
+                with open(doc, "wb") as fh:
+                    fh.write(b"[a](" + eol + indent + b"71 Finance/SHA/a.txt)" + eol)
+                docs.append((doc, eol, indent))
+        code, _ = quiet(plan.relink, self.cat, self.receipt, [d[0] for d in docs],
+                        True, os.path.join(self.tmp.name, "bak"), False)
+        self.assertEqual(code, 0)
+        for doc, eol, indent in docs:
+            with open(doc, "rb") as fh:
+                self.assertEqual(fh.read(), b"[a](" + eol + indent
+                                 + b"71%20Finance/71.18%20SHA/a.txt)" + eol)
+
     def test_quoted_prose_and_titled_forms_are_rewritten(self):
         doc = os.path.join(self.tmp.name, "notes.md")
         write(doc, "yaml: '71 Finance/SHA'\n"
