@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Structural conformance check for a Johnny.Decimal tree.
 
-Implements the checks in SKILL.md section 2.4. Read-only: reports, never fixes.
+Implements the structural checks in ../SKILL.md. Read-only: reports, never fixes.
 Run before any JDex/filesystem diff -- a diff is meaningless over a tree that
 has collisions in it.
 
@@ -10,7 +10,7 @@ Usage:  python structural_check.py <system-root> [--jdex FILE]
 
   --jdex FILE      also compare a single-file JDex (a Markdown link tree) with
                    the disk: links that point nowhere, and categories or
-                   folders inside categories that no link names (SKILL.md 1.2b)
+                   folders inside categories that no link names
   --baseline FILE  report only findings missing from an earlier run's output
                    (either format), plus the baseline findings now gone
   --tsv            print SEVERITY<TAB>kind<TAB>path<TAB>detail, one per line
@@ -232,7 +232,7 @@ def check_jdex(root, jdex):
     """Compare a single-file JDex link tree with the top three levels on disk.
 
     An entry with no link (plain or bold text) records material held
-    somewhere other than this tree and is never a finding (SKILL.md 2.1).
+    somewhere other than this tree and is never a finding.
     """
     findings = []
     root = os.path.abspath(root)

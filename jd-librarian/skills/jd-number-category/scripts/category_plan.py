@@ -390,7 +390,8 @@ def relink(cat, receipt, files, execute, backup_dir, bare):
         if (st.st_dev, st.st_ino) in inodes:
             continue                  # the same file named twice
         inodes.add((st.st_dev, st.st_ino))
-        with open(path, encoding="utf-8") as fh:
+        # newline="" here and on the write keeps each file's own line endings.
+        with open(path, encoding="utf-8", newline="") as fh:
             body = fh.read()
         total = 0
         for pat, new, heads, tails, encoded in subs:
@@ -424,7 +425,7 @@ def relink(cat, receipt, files, execute, backup_dir, bare):
     for path, backup, body in plan:
         os.makedirs(os.path.dirname(backup), exist_ok=True)
         shutil.copy2(path, backup)
-        with open(path, "w", encoding="utf-8") as fh:
+        with open(path, "w", encoding="utf-8", newline="") as fh:
             fh.write(body)
         print(f"backed up\t{path}\t{backup}")
     return 0
