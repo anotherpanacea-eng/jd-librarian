@@ -366,15 +366,15 @@ class Relink(unittest.TestCase):
             for j, indent in enumerate((b"", b" \t")):
                 doc = os.path.join(self.tmp.name, f"d{i}{j}.md")
                 with open(doc, "wb") as fh:
-                    fh.write(b"[a](" + eol + indent + b"71 Finance/SHA/a.txt)" + eol)
+                    fh.write(b"[a](" + eol + indent + b"SHA/a.txt)" + eol)
                 docs.append((doc, eol, indent))
         code, _ = quiet(plan.relink, self.cat, self.receipt, [d[0] for d in docs],
-                        True, os.path.join(self.tmp.name, "bak"), False)
+                        True, os.path.join(self.tmp.name, "bak"), True)
         self.assertEqual(code, 0)
         for doc, eol, indent in docs:
             with open(doc, "rb") as fh:
                 self.assertEqual(fh.read(), b"[a](" + eol + indent
-                                 + b"71%20Finance/71.18%20SHA/a.txt)" + eol)
+                                 + b"71.18%20SHA/a.txt)" + eol)
 
     def test_quoted_prose_and_titled_forms_are_rewritten(self):
         doc = os.path.join(self.tmp.name, "notes.md")
