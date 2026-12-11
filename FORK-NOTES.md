@@ -136,3 +136,10 @@ PR order: (1) the rewritten rules reference, (2) the standard-zeros and inbox
 discovery fixes, (3) the JDex direction fix in the audit, (4) root discovery.
 The `+SUB` relabelling is the one that's arguably a judgement call, since it
 changes how the maintainer's own convention is framed.
+
+## Canonical copy of the scripts
+
+`structural_check.py` (jd-jdex-audit) and `category_plan.py`
+(jd-number-category) are also copied unchanged into other repositories that
+bundle these filing tools. This repository is the canonical copy: fix them
+here first, then copy the files across byte for byte.
